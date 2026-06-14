@@ -10,12 +10,12 @@ async function seedExpenses() {
 
   const u = Object.fromEntries(users.map(u => [u.display_name.toLowerCase(), u.id])) as Record<string, string>;
   const gid = group.id;
-  const createdBy = u['aisha']; // default creator
+  const createdBy = u['aisha'] || 'uuid-fallback';
 
   // Helper: resolve payer by fuzzy display_name
   function payer(name: string): { userId: string | null; guest: string | null } {
     if (!name || name.trim() === '') return { userId: null, guest: 'Unknown' };
-    const key = name.trim().toLowerCase().split(' ')[0]; // first word
+    const key = name.trim().toLowerCase().split(' ')[0] || ''; // first word
     const found = Object.entries(u).find(([k]) => k.startsWith(key));
     if (found) return { userId: found[1], guest: null };
     return { userId: null, guest: name.trim() };
@@ -52,10 +52,10 @@ async function seedExpenses() {
         paid_by_guest: p.guest ?? undefined,
         expense_date: opts.date,
         description: opts.description,
-        original_amount: opts.amount,
+        original_amount: opts.amount.toString(),
         original_currency: opts.currency,
-        inr_equivalent: inrEquivalent,
-        exchange_rate: inrRate,
+        inr_equivalent: inrEquivalent.toString(),
+        exchange_rate: inrRate.toString(),
         split_type: opts.splitType,
         notes: opts.notes ?? null,
         is_settlement: opts.isSettlement ?? false,
@@ -64,6 +64,7 @@ async function seedExpenses() {
       .returning(['id'])
       .execute();
 
+    if (!expense) throw new Error('Failed to insert expense');
     const eid = expense.id;
     const members = opts.splitWith;
     const n = members.length;
@@ -76,7 +77,7 @@ async function seedExpenses() {
           expense_id: eid,
           user_id: sp.userId ?? undefined,
           guest_name: sp.guest ?? undefined,
-          share_inr: share,
+          share_inr: share.toString(),
           is_payer: sp.userId === p.userId,
         }).execute();
       }
@@ -87,7 +88,7 @@ async function seedExpenses() {
           expense_id: eid,
           user_id: sp.userId ?? undefined,
           guest_name: sp.guest ?? undefined,
-          share_inr: amt,
+          share_inr: amt.toString(),
           is_payer: sp.userId === p.userId,
         }).execute();
       }
@@ -99,8 +100,8 @@ async function seedExpenses() {
           expense_id: eid,
           user_id: sp.userId ?? undefined,
           guest_name: sp.guest ?? undefined,
-          share_inr: shareInr,
-          share_pct: pct,
+          share_inr: shareInr.toString(),
+          share_pct: pct.toString(),
           is_payer: sp.userId === p.userId,
         }).execute();
       }
@@ -113,8 +114,8 @@ async function seedExpenses() {
           expense_id: eid,
           user_id: sp.userId ?? undefined,
           guest_name: sp.guest ?? undefined,
-          share_inr: shareInr,
-          share_ratio: shares,
+          share_inr: shareInr.toString(),
+          share_ratio: shares.toString(),
           is_payer: sp.userId === p.userId,
         }).execute();
       }
