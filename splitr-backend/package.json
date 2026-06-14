@@ -1,0 +1,47 @@
+{
+  "name": "splitr-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Splitr API — Fastify + Kysely + PostgreSQL",
+  "type": "module",
+  "scripts": {
+    "dev": "node --import tsx --env-file=../.env --watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "db:migrate": "tsx --env-file=../.env src/db/migrate.ts",
+    "lint": "tsc --noEmit",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^9.4.0",
+    "@fastify/cors": "^9.0.1",
+    "@fastify/multipart": "^8.3.0",
+    "@fastify/rate-limit": "^9.1.0",
+    "bcrypt": "^5.1.1",
+    "csv-parse": "^5.6.0",
+    "dayjs": "^1.11.13",
+    "fastest-levenshtein": "^1.0.16",
+    "fastify": "^4.28.1",
+    "jose": "^5.9.6",
+    "kysely": "^0.27.4",
+    "pg": "^8.13.1",
+    "pg-boss": "^10.1.5",
+    "pino": "^9.5.0",
+    "pino-pretty": "^11.3.0",
+    "zod": "^3.23.8",
+    "@types/bcrypt": "^5.0.2",
+    "@types/node": "^20.19.43",
+    "@types/pg": "^8.20.0",
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "@types/supertest": "^6.0.2",
+    "rimraf": "^6.0.1",
+    "supertest": "^7.0.0",
+    "tsx": "^4.19.2",
+    "vitest": "^2.1.5"
+  }
+}

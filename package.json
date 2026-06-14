@@ -1,0 +1,21 @@
+{
+  "name": "splitr",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Splitr — shared expenses for flatmates with changing membership",
+  "scripts": {
+    "dev": "pnpm -r --parallel run dev",
+    "dev:api": "pnpm --filter splitr-backend run dev",
+    "dev:web": "pnpm --filter splitr-frontend run dev",
+    "build": "pnpm -r run build",
+    "test": "pnpm --filter splitr-backend run test",
+    "lint": "pnpm -r run lint",
+    "db:migrate": "pnpm --filter splitr-backend run db:migrate",
+    "clean": "pnpm -r run clean"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "packageManager": "pnpm@9.15.0"
+}
